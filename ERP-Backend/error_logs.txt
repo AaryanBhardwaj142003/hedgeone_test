@@ -1,0 +1,24 @@
+npm run build
+5s
+npm warn config production Use `--omit=dev` instead.
+> erp-backend@1.0.0 build
+> tsc && cp -r src/assets dist/assets
+
+src/lib/debit-note-html.ts(3,1): error TS6133: 'inrRupeesToWords' is declared but its value is never read.
+
+src/routes/bom.ts(107,35): error TS2339: Property 'sku' does not exist on type '{ id: any; sku: any; name: any; }[]'.
+
+src/routes/bom.ts(108,59): error TS2339: Property 'name' does not exist on type '{ id: any; sku: any; name: any; }[]'.
+
+src/routes/bom.ts(115,44): error TS2339: Property 'sku' does not exist on type '{ id: any; sku: any; name: any; }[]'.
+
+src/routes/bom.ts(116,45): error TS2339: Property 'name' does not exist on type '{ id: any; sku: any; name: any; }[]'.
+
+src/routes/debit-notes.ts(83,31): error TS2339: Property 'sort_index' does not exist on type '{ item_name?: string | null | undefined; quantity?: string | number | null | undefined; uom?: string | null | undefined; unit_price?: string | number | null | undefined; line_total?: string | ... 2 more ... | undefined; hsn?: string | ... 1 more ... | undefined; items?: { ...; } | ... 1 more ... | undefined; }'.
+
+src/routes/debit-notes.ts(83,59): error TS2339: Property 'sort_index' does not exist on type '{ item_name?: string | null | undefined; quantity?: string | number | null | undefined; uom?: string | null | undefined; unit_price?: string | number | null | undefined; line_total?: string | ... 2 more ... | undefined; hsn?: string | ... 1 more ... | undefined; items?: { ...; } | ... 1 more ... | undefined; }'.
+
+src/routes/material-issue-requests.ts(4,10): error TS6133: 'formatOrderBase' is declared but its value is never read.
+
+src/routes/material-issue-requests.ts(4,69): error TS6133: 'stockEntryNumber' is declared but its value is never read.
+Build Failed: build daemon returned an error < failed to solve: process "npm run build" did not complete successfully: exit code: 2 >

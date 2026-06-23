@@ -1,0 +1,3 @@
+sku,name,item_type,uom,description,fg_category,standard_cost,standard_cost_uom,hsn,cost_per_unit,price_per_unit,mrp,reorder_level,reserve_quantity,track_inventory,is_active
+SKU-001,Sample finished good,finished_good,pcs,Optional description,LED,120.5,pcs,85395200,100,150,200,10,0,yes,yes
+SKU-RM-01,Sample raw material,raw_material,kg,,,45,kg,,,,,5,0,yes,yes

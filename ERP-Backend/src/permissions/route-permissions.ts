@@ -1,0 +1,146 @@
+/**
+ * Maps legacy requireRole(...) tuples to granular permission keys (any match grants access).
+ */
+import type { AppRole } from '../middleware/organization.js'
+import { buildPermissionKey } from './catalog.js'
+
+const p = buildPermissionKey
+
+/** Permission keys required for each legacy role gate (union used when multiple roles listed). */
+export function permissionsForLegacyRoles(...roles: AppRole[]): string[] {
+  const keys = new Set<string>()
+  for (const role of roles) {
+    for (const k of LEGACY_ROLE_PERMISSIONS[role] ?? []) keys.add(k)
+  }
+  return [...keys]
+}
+
+const LEGACY_ROLE_PERMISSIONS: Record<AppRole, string[]> = {
+  admin: [], // bypass only
+  sales: [
+    p('sales.customers', 'create'),
+    p('sales.customers', 'fetch'),
+    p('sales.orders', 'create'),
+    p('sales.orders', 'update'),
+    p('sales.orders', 'fetch'),
+    p('sales.proforma', 'fetch'),
+    p('sales.analytics', 'fetch'),
+    p('purchase.orders', 'create'),
+    p('purchase.orders', 'fetch'),
+    p('manufacturing.work_orders', 'create'),
+    p('manufacturing.work_orders', 'update'),
+    p('dispatch.orders', 'create'),
+    p('dispatch.orders', 'fetch'),
+    p('data.templates', 'fetch'),
+    p('data.export', 'export'),
+    p('data.import', 'import'),
+  ],
+  accountant: [
+    p('accounts.sales_invoices', 'create'),
+    p('accounts.sales_invoices', 'fetch'),
+    p('accounts.payment_entries', 'create'),
+    p('accounts.payment_entries', 'fetch'),
+    p('accounts.payments', 'create'),
+    p('accounts.payments', 'fetch'),
+    p('accounts.general_entries', 'create'),
+    p('accounts.general_entries', 'fetch'),
+    p('accounts.journal_entries', 'create'),
+    p('accounts.journal_entries', 'fetch'),
+    p('accounts.credit_notes', 'create'),
+    p('accounts.credit_notes', 'fetch'),
+    p('accounts.debit_notes', 'create'),
+    p('accounts.debit_notes', 'fetch'),
+    p('accounts.statement_of_account', 'fetch'),
+    p('accounts.statement_of_account', 'export'),
+    p('accounts.payment_reminders', 'fetch'),
+    p('accounts.invoice_settings', 'fetch'),
+    p('accounts.invoice_settings', 'settings'),
+    p('accounts.purchase_invoices', 'create'),
+    p('accounts.purchase_invoices', 'update'),
+    p('accounts.purchase_invoices', 'fetch'),
+    p('accounts.invoice_requests', 'create'),
+    p('accounts.invoice_requests', 'fetch'),
+    p('purchase.receipts', 'create'),
+    p('purchase.receipts', 'update'),
+    p('purchase.receipts', 'fetch'),
+    p('purchase.invoices', 'create'),
+    p('purchase.orders', 'fetch'),
+    p('sales.orders', 'update'),
+    p('sales.analytics', 'fetch'),
+    p('dispatch.sales_invoice_precheck', 'fetch'),
+    p('dispatch.sales_invoice_pdf', 'fetch'),
+    p('hr.employees', 'fetch'),
+    p('hr.edit_logs', 'fetch'),
+    p('hr.deboard_requests', 'create'),
+    p('data.templates', 'fetch'),
+    p('data.export', 'export'),
+    p('data.import', 'import'),
+  ],
+  store: [
+    p('inventory.items', 'create'),
+    p('inventory.items', 'fetch'),
+    p('inventory.stock_entries', 'create'),
+    p('inventory.stock_entries', 'fetch'),
+    p('inventory.bom', 'fetch'),
+    p('inventory.material_issue_requests', 'approve'),
+    p('inventory.material_issue_requests', 'reject'),
+    p('inventory.material_deposit_requests', 'approve'),
+    p('inventory.material_deposit_requests', 'reject'),
+    p('purchase.orders', 'create'),
+    p('purchase.orders', 'fetch'),
+    p('purchase.receipts', 'create'),
+    p('purchase.receipts', 'update'),
+    p('purchase.settings', 'fetch'),
+    p('purchase.settings', 'settings'),
+    p('manufacturing.work_orders', 'update'),
+    p('dispatch.orders', 'create'),
+    p('dispatch.orders', 'dispatch'),
+    p('data.import', 'import'),
+    p('data.templates', 'fetch'),
+    p('data.export', 'export'),
+  ],
+  production: [
+    p('manufacturing.analytics', 'fetch'),
+    p('manufacturing.work_orders', 'create'),
+    p('manufacturing.work_orders', 'update'),
+    p('manufacturing.material_entries', 'create'),
+    p('manufacturing.production_lines', 'create'),
+    p('manufacturing.production_lines', 'update'),
+    p('manufacturing.planning', 'create'),
+    p('manufacturing.planning', 'update'),
+    p('manufacturing.planning', 'delete'),
+    p('inventory.material_issue_requests', 'create'),
+    p('inventory.material_deposit_requests', 'create'),
+    p('hr.employees', 'fetch'),
+    p('hr.deboard_requests', 'create'),
+    p('data.templates', 'fetch'),
+    p('data.export', 'export'),
+    p('data.import', 'import'),
+  ],
+}
+
+/** Admin-only endpoints map to these keys (only bypass users pass). */
+export const ADMIN_ONLY_PERMISSIONS: string[] = [
+  p('sales.orders', 'approve'),
+  p('sales.orders', 'reject'),
+  p('sales.orders', 'delete'),
+  p('accounts.sales_invoices', 'approve'),
+  p('manufacturing.material_entries', 'approve'),
+  p('purchase.receipts', 'approve'),
+  p('dispatch.orders', 'approve'),
+  p('dispatch.orders', 'reject'),
+  p('inventory.bom', 'create'),
+  p('inventory.items', 'delete'),
+  p('inventory.stock_entries', 'delete'),
+  p('purchase.suppliers', 'create'),
+  p('purchase.suppliers', 'update'),
+  p('hr.employees', 'create'),
+  p('hr.employees', 'update'),
+  p('hr.employees', 'delete'),
+  p('hr.employee_invite', 'create'),
+  p('hr.employee_revoke_login', 'delete'),
+  p('hr.deboard_requests', 'approve'),
+  p('hr.deboard_requests', 'reject'),
+  p('hr.import', 'import'),
+  p('admin.permissions', 'settings'),
+]
